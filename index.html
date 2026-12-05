@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09111f">
+<title>FitBot AI</title>
+<style>
+:root{--bg:#09111f;--panel:#121e30;--panel2:#192940;--line:#263951;--green:#55edaa;--mint:#b5ffdc;--text:#f4f8ff;--muted:#93a3b8;--blue:#80b9ff}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 90% 0%,#153a35 0,transparent 30%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;padding-bottom:94px}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+header{max-width:760px;margin:auto;padding:20px 18px 14px;display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:850;font-size:23px;letter-spacing:-.7px}.brand b{color:var(--green)}
+.avatar{width:42px;height:42px;border-radius:15px;background:linear-gradient(135deg,#244d49,#1b2c43);display:grid;place-items:center;border:1px solid #3d665e}
+main{max-width:760px;margin:auto;padding:0 16px}
+.page{display:none;animation:appear .28s ease}.page.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+h1{font-size:28px;letter-spacing:-.8px;margin:10px 0 6px}h2{font-size:19px;margin:0 0 9px}h3{font-size:15px;margin:0 0 7px}
+.sub{color:var(--muted);font-size:13px;line-height:1.55;margin:0 0 20px}
+.hero{padding:23px;border:1px solid #326b5b;border-radius:23px;background:linear-gradient(130deg,#174c3b,#153b3c 55%,#1b2b45);position:relative;overflow:hidden;margin:16px 0}
+.hero:after{content:"✦";position:absolute;right:18px;top:5px;font-size:90px;color:#ffffff13;animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-9px) rotate(10deg)}}
+.eyebrow{display:inline-flex;padding:6px 10px;border-radius:30px;background:#55edaa20;color:var(--mint);font-size:10px;font-weight:800;letter-spacing:1px}
+.hero h2{font-size:25px;max-width:280px;margin:14px 0 8px;line-height:1.15}.hero p{font-size:13px;color:#c1d8cf;line-height:1.6;max-width:330px}
+.card{background:linear-gradient(145deg,#15243a,#111c2d);border:1px solid var(--line);border-radius:18px;padding:17px;margin:12px 0;box-shadow:0 8px 24px #00000012}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.muted{color:var(--muted);font-size:12px;line-height:1.6}
+.section{font-size:17px;font-weight:800;margin:23px 2px 12px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.stat{padding:16px;border-radius:17px;background:#14243a;border:1px solid var(--line)}.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;color:var(--green);font-size:25px;margin-top:8px}
+.btn{border:0;border-radius:12px;padding:12px 16px;background:var(--green);color:#082016;font-weight:800;font-size:13px;transition:.18s}
+.btn:active{transform:scale(.97)}.btn.secondary{background:#253951;color:var(--text)}.btn.ghost{background:transparent;color:var(--green);border:1px solid #3a715f}
+.progress{height:9px;background:#2a3a50;border-radius:20px;overflow:hidden;margin:13px 0 8px}.progress>div{height:100%;width:0;background:linear-gradient(90deg,#31c98a,#a2ffd1);border-radius:20px;transition:width .4s}
+.task{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #29384d}.task:last-child{border:0}.task input{width:20px;height:20px;accent-color:var(--green)}.task .grow{flex:1}.task small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.pill{font-size:10px;color:var(--mint);background:#55edaa18;padding:6px 9px;border-radius:20px}
+.bottom{position:fixed;z-index:5;bottom:0;left:0;right:0;display:flex;justify-content:space-around;gap:2px;padding:9px 3px max(13px,env(safe-area-inset-bottom));background:#0e1929ed;backdrop-filter:blur(18px);border-top:1px solid #293a50}
+.bottom button{border:0;background:transparent;color:#8496ad;min-width:0;flex:1;font-size:9px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 1px}.bottom button span{font-size:19px}.bottom button.active{color:var(--green)}.bottom button.active span{filter:drop-shadow(0 0 6px #55edaa)}
+.timer{text-align:center;color:var(--green);font-size:51px;font-weight:850;letter-spacing:2px;margin:17px}
+input[type=text],textarea{width:100%;border:1px solid #354b65;background:#0c1727;color:white;border-radius:11px;padding:12px;outline:none}
+input:focus,textarea:focus{border-color:var(--green)}textarea{min-height:75px;resize:vertical}
+.chat{height:300px;overflow:auto;background:#0c1727;border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.bubble{max-width:88%;padding:11px 12px;border-radius:13px;font-size:13px;line-height:1.5;white-space:pre-wrap}.bubble.bot{align-self:flex-start;background:#20334b}.bubble.user{align-self:flex-end;background:#176044}
+.chatline{display:flex;gap:8px;margin-top:10px}.chatline input{min-width:0;flex:1}
+.upload{border:2px dashed #427760;background:#102820;border-radius:15px;text-align:center;padding:22px 12px}.upload label{color:var(--mint);font-weight:750;cursor:pointer}.upload input{display:none}
+#preview{display:none;width:100%;max-height:260px;object-fit:contain;border-radius:13px;margin-top:13px;background:#08111d}
+.result{display:none;background:#17382e;border:1px solid #34735b;padding:13px;border-radius:13px;margin-top:12px;font-size:13px;line-height:1.6}
+.calendar-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.calendar-head button{background:#253951;color:white;border:0;border-radius:9px;padding:9px 12px}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}.weekday{font-size:10px;color:var(--muted);padding:8px 0}.date{border:0;background:#1b2b42;color:white;border-radius:9px;padding:11px 0;font-size:12px;min-height:39px}.date.today{outline:1px solid var(--green)}.date.selected{background:var(--green);color:#082016;font-weight:850}.date.event:after{content:"•";display:block;color:var(--green);height:4px}.date.selected.event:after{color:#082016}
+.event{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#20334b;border-radius:10px;padding:10px;margin-top:8px;font-size:12px}.event button{border:0;background:transparent;color:#ff9b9b;font-size:17px}
+footer{text-align:center;color:#667b94;font-size:10px;padding:28px 0}
+@media(min-width:600px){.bottom{max-width:760px;left:50%;transform:translateX(-50%);border:1px solid #293a50;border-bottom:0;border-radius:18px 18px 0 0}.bottom button{font-size:11px}.bottom button span{font-size:21px}}
+</style>
+</head>
+<body>
+<header><div class="brand">FitBot <b>AI ✦</b></div><div class="avatar">⚡</div></header>
+<main>
+<section class="page active" id="home">
+<h1>Welcome back 👋</h1><p class="sub">A simple space to plan movement, learn and build healthy habits.</p>
+<div class="hero"><span class="eyebrow">FITBOT • YOUR WELLNESS COMPANION</span><h2>Small steps. Good habits.</h2><p>Track activities, plan your week and explore food information at your own pace.</p><button class="btn" onclick="navigate('assistant')">Ask FitBot →</button></div>
+<div class="grid2"><div class="stat"><small>Activities checked</small><strong id="homeDone">0 / 5</strong></div><div class="stat"><small>Calendar reminders</small><strong id="homeEvents">0</strong></div></div>
+<div class="section">Today's activity</div><div class="card"><div class="row"><b>Daily checklist</b><span class="pill" id="homePct">0%</span></div><div class="progress"><div id="homeProgress"></div></div><p class="muted" id="homeMessage">Choose an activity that feels comfortable today.</p><button class="btn secondary" onclick="navigate('workout')">Open workout plan</button></div>
+<div class="section">Explore FitBot</div>
+<div class="card row"><div><h3>📅 Plan your week</h3><p class="muted">Add reminders to your calendar.</p></div><button class="btn secondary" onclick="navigate('calendar')">Calendar</button></div>
+<div class="card row"><div><h3>🥗 Explore food</h3><p class="muted">Learn about food groups and ingredients.</p></div><button class="btn secondary" onclick="navigate('food')">Food guide</button></div>
+</section>
+
+<section class="page" id="workout">
+<h1>Movement plan 💪</h1><p class="sub">Pick gentle activities and take breaks whenever you need them.</p>
+<div class="card"><span class="eyebrow">FLEXIBLE DAILY CHECKLIST</span><div id="tasks">
+<label class="task"><input type="checkbox" data-task="0"><span class="grow"><b>Warm-up</b><small>Gentle movements to get started</small></span><span>🌤️</span></label>
+<label class="task"><input type="checkbox" data-task="1"><span class="grow"><b>Enjoyable walk</b><small>Move at a comfortable pace</small></span><span>🚶</span></label>
+<label class="task"><input type="checkbox" data-task="2"><span class="grow"><b>Gentle stretching</b><small>Only stretch within a comfortable range</small></span><span>🧘</span></label>
+<label class="task"><input type="checkbox" data-task="3"><span class="grow"><b>Fun movement</b><small>Choose dancing, cycling or a game</small></span><span>🎵</span></label>
+<label class="task"><input type="checkbox" data-task="4"><span class="grow"><b>Cool-down</b><small>Slow down and relax</small></span><span>🌿</span></label>
+</div></div>
+<div class="section">Simple timer</div><div class="card"><div class="timer" id="timer">00:30</div><div class="row"><button class="btn" onclick="startTimer()">Start</button><button class="btn secondary" onclick="pauseTimer()">Pause</button><button class="btn ghost" onclick="resetTimer()">Reset</button></div><p class="muted" style="margin-top:12px">Use the timer as a reminder, not a target. Stop or rest whenever you need.</p></div>
+</section>
+
+<section class="page" id="calendar">
+<h1>Calendar 📅</h1><p class="sub">Plan activities, school-friendly movement breaks or reminders.</p>
+<div class="card"><div class="calendar-head"><button onclick="moveMonth(-1)">‹</button><b id="monthLabel"></b><button onclick="moveMonth(1)">›</button></div><div class="calgrid" id="calendarGrid"></div></div>
+<div class="card"><h2 id="pickedDate"></h2><p class="muted">Add a reminder for this day.</p><input id="eventText" type="text" placeholder="e.g. Evening walk or stretch break"><button class="btn" onclick="addEvent()">Add reminder</button><div class="section" style="margin-top:20px">Reminders</div><div id="eventList" class="muted">No reminders for this day.</div></div>
+</section>
+
+<section class="page" id="food">
+<h1>Food explorer 🥗</h1><p class="sub">Explore ingredients and food groups. This tool is educational, not a diet or calorie-target tracker.</p>
+<div class="hero"><span class="eyebrow">FOOD PHOTO PREVIEW</span><h2>What's on your plate?</h2><p>Choose a photo, then enter the food name if you know it.</p></div>
+<div class="card"><div class="upload"><div style="font-size:35px">📷</div><label for="foodFile">Take a photo or choose an image</label><input id="foodFile" type="file" accept="image/*" capture="environment"><img id="preview" alt="Selected food preview"></div>
+<label for="foodName" class="muted" style="display:block;margin-top:16px">Food name or ingredients (optional)</label><input id="foodName" type="text" placeholder="e.g. rice, dal and vegetables"><button class="btn" style="width:100%" onclick="exploreFood()">Explore food groups</button><div class="result" id="foodResult"></div></div>
+<div class="card"><h3>Why variety matters</h3><p class="muted">Meals can include different food groups such as grains, fruits, vegetables, protein foods and dairy or suitable alternatives. No single photo can reliably tell exact ingredients or nutrition amounts.</p></div>
+</section>
+
+<section class="page" id="assistant">
+<h1>FitBot assistant 🤖</h1><p class="sub">Ask general questions about movement, rest, hydration and balanced meals.</p>
+<div class="card"><div class="chat" id="chat"><div class="bubble bot">Hi! I'm the FitBot demo assistant. What would you like to learn about today?</div></div><div class="chatline"><input id="chatInput" type="text" placeholder="Ask a question..." onkeydown="if(event.key==='Enter')sendChat()"><button class="btn" onclick="sendChat()">Send</button></div></div>
+<p class="muted">This version uses simple built-in responses. A real AI agent needs a secure server connection; this page does not send your messages to an AI service.</p>
+</section>
+
+<section class="page" id="progress">
+<h1>Your activity 📈</h1><p class="sub">A simple view of the checklist you completed on this device.</p>
+<div class="grid2"><div class="stat"><small>Checked today</small><strong id="progressDone">0</strong></div><div class="stat"><small>Still unchecked</small><strong id="progressLeft">5</strong></div></div>
+<div class="card" style="margin-top:14px"><div class="row"><b>Checklist progress</b><span class="pill" id="progressPct">0%</span></div><div class="progress"><div id="progressBar"></div></div><p class="muted" id="progressNote">Every day can look different. Rest is okay too.</p></div>
+</section>
+
+<section class="page" id="profile">
+<h1>Profile 👤</h1><p class="sub">Personalize your app on this device.</p>
+<div class="card"><div style="font-size:42px">🌱</div><h2 id="profileName">Wellness Explorer</h2><p class="muted">Your FitBot space</p><input id="nameInput" type="text" placeholder="Choose a nickname"><button class="btn" onclick="saveProfile()">Save nickname</button></div>
+<div class="card"><h3>About this app</h3><p class="muted">FitBot is a front-end learning prototype. Your checklist, reminders and nickname are stored locally in this browser. They are not synced to an online account.</p></div>
+</section>
+<footer>FitBot AI • A wellness learning prototype</footer>
+</main>
+
+<nav class="bottom">
+<button class="active" data-page="home" onclick="navigate('home')"><span>⌂</span>Home</button>
+<button data-page="workout" onclick="navigate('workout')"><span>🏃</span>Move</button>
+<button data-page="calendar" onclick="navigate('calendar')"><span>▦</span>Calendar</button>
+<button data-page="food" onclick="navigate('food')"><span>🥗</span>Food</button>
+<button data-page="assistant" onclick="navigate('assistant')"><span>✦</span>AI</button>
+<button data-page="progress" onclick="navigate('progress')"><span>▥</span>Progress</button>
+<button data-page="profile" onclick="navigate('profile')"><span>☺</span>Profile</button>
+</nav>
+
+<script>
+const pages=['home','workout','calendar','food','assistant','progress','profile'];
+function navigate(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+ document.querySelectorAll('.bottom button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ window.scrollTo({top:0,behavior:'smooth'});
+ if(id==='calendar')renderCalendar();
+}
+const taskBoxes=[...document.querySelectorAll('[data-task]')];
+taskBoxes.forEach(box=>{
+ box.checked=localStorage.getItem('fitbot-task-'+box.dataset.task)==='true';
+ box.addEventListener('change',()=>{
+  localStorage.setItem('fitbot-task-'+box.dataset.task,box.checked);
+  updateProgress();
+ });
+});
+function updateProgress(){
+ const done=taskBoxes.filter(x=>x.checked).length,pct=Math.round(done/5*100);
+ ['homeDone','progressDone'].forEach(id=>document.getElementById(id).textContent=id==='homeDone'?done+' / 5':done);
+ document.getElementById('progressLeft').textContent=5-done;
+ document.getElementById('homePct').textContent=pct+'%';
+ document.getElementById('progressPct').textContent=pct+'%';
+ document.getElementById('homeProgress').style.width=pct+'%';
+ document.getElementById('progressBar').style.width=pct+'%';
+ document.getElementById('homeMessage').textContent=done===5?'You checked every activity. Make time to rest and recover.':done+' activities checked. Choose what feels right for you.';
+ document.getElementById('progressNote').textContent=done===5?'All checklist activities checked. Great job keeping track.':'Progress is personal; there is no need to complete everything every day.';
+}
+updateProgress();
+
+// Timer
+let seconds=30,timerId=null;
+function drawTimer(){document.getElementById('timer').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');}
+function startTimer(){if(timerId!==null)return;if(seconds<=0)seconds=30;timerId=setInterval(()=>{seconds--;drawTimer();if(seconds<=0){pauseTimer();alert('Timer finished. Take a break if you need one.');}},1000);}
+function pauseTimer(){clearInterval(timerId);timerId=null;}
+function resetTimer(){pauseTimer();seconds=30;drawTimer();}
+drawTimer();
+
+// Calendar and local reminders
+let viewDate=new Date(),selectedDate=new Date();
+let reminders=JSON.parse(localStorage.getItem('fitbot-reminders')||'{}');
+function keyDate(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function moveMonth(n){viewDate=new Date(viewDate.getFullYear(),viewDate.getMonth()+n,1);renderCalendar();}
+function renderCalendar(){
+ const grid=document.getElementById('calendarGrid');grid.innerHTML='';
+ document.getElementById('monthLabel').textContent=viewDate.toLocaleDateString(undefined,{month:'long',year:'numeric'});
+ ['S','M','T','W','T','F','S'].forEach(x=>{let e=document.createElement('div');e.className='weekday';e.textContent=x;grid.appendChild(e);});
+ const first=new Date(viewDate.getFullYear(),viewDate.getMonth(),1).getDay();
+ const count=new Date(viewDate.getFullYear(),viewDate.getMonth()+1,0).getDate();
+ for(let i=0;i<first;i++)grid.appendChild(document.createElement('div'));
+ for(let d=1;d<=count;d++){
+  const date=new Date(viewDate.getFullYear(),viewDate.getMonth(),d),key=keyDate(date),b=document.createElement('button');
+  b.className='date';b.textContent=d;
+  if(key===keyDate(new Date()))b.classList.add('today');
+  if(key===keyDate(selectedDate))b.classList.add('selected');
+  if(reminders[key]?.length)b.classList.add('event');
+  b.onclick=()=>{selectedDate=date;renderCalendar();};
+  grid.appendChild(b);
+ }
+ document.getElementById('pickedDate').textContent=selectedDate.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+ renderEvents();
+}
+function addEvent(){
+ const input=document.getElementById('eventText'),value=input.value.trim();if(!value){alert('Type a reminder first.');return;}
+ const key=keyDate(selectedDate);reminders[key]??=[];reminders[key].push(value);
+ localStorage.setItem('fitbot-reminders',JSON.stringify(reminders));input.value='';renderCalendar();updateHomeEvents();
+}
+function renderEvents(){
+ const box=document.getElementById('eventList');box.innerHTML='';
+ const list=reminders[keyDate(selectedDate)]||[];
+ if(!list.length){box.textContent='No reminders for this day.';return;}
+ list.forEach((item,i)=>{
+  const row=document.createElement('div');row.className='event';
+  const text=document.createElement('span');text.textContent='📌 '+item;
+  const del=document.createElement('button');del.textContent='×';del.setAttribute('aria-label','Delete reminder');
+  del.onclick=()=>{list.splice(i,1);if(!list.length)delete reminders[keyDate(selectedDate)];localStorage.setItem('fitbot-reminders',JSON.stringify(reminders));renderCalendar();updateHomeEvents();};
+  row.append(text,del);box.appendChild(row);
+ });
+}
+function updateHomeEvents(){document.getElementById('homeEvents').textContent=Object.values(reminders).reduce((n,a)=>n+a.length,0);}
+updateHomeEvents();renderCalendar();
+
+// Food photo preview; identification requires a real vision model
+document.getElementById('foodFile').addEventListener('change',function(){
+ const file=this.files[0];if(!file)return;
+ if(!file.type.startsWith('image/')){alert('Please select an image file.');return;}
+ const reader=new FileReader();reader.onload=e=>{const img=document.getElementById('preview');img.src=e.target.result;img.style.display='block';};reader.readAsDataURL(file);
+});
+async function exploreFood(){
+ const file=document.getElementById('foodFile').files[0],name=document.getElementById('foodName').value.trim(),box=document.getElementById('foodResult');
+ if(!file&&!name){alert('Choose a photo or enter a food name first.');return;}
+ box.style.display='block';box.textContent='Analyzing…';
+ try{
+  const form=new FormData();
+  if(file) form.append('image',file);
+  if(name) form.append('foodName',name);
+  const response=await fetch('/api/food',{method:'POST',body:form});
+  const data=await response.json();
+  if(!response.ok) throw new Error(data.error||'Food analysis failed.');
+  box.textContent=data.analysis;
+ }catch(error){
+  box.textContent='Could not analyze the food. Check that the backend is running and the API key is configured. '+error.message;
+ }
+}
+
+// Live AI chat: requests go to the backend; the API key stays on the server.
+async function sendChat(){
+ const input=document.getElementById('chatInput'),text=input.value.trim();if(!text)return;
+ addBubble(text,'user');input.value='';
+ const send=document.querySelector('.chatline button');send.disabled=true;send.textContent='…';
+ const pending=addBubble('Thinking…','bot');
+ try{
+  const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text})});
+  const data=await response.json();
+  if(!response.ok) throw new Error(data.error||'The AI service could not respond.');
+  pending.textContent=data.reply;
+ }catch(error){pending.textContent='Could not reach FitBot AI. Check that the backend is running and your API key is configured. '+error.message;}
+ finally{send.disabled=false;send.textContent='Send';}
+}
+function addBubble(text,who){const box=document.getElementById('chat'),b=document.createElement('div');b.className='bubble '+who;b.textContent=text;box.appendChild(b);box.scrollTop=box.scrollHeight;return b;}
+
+// Profile
+function saveProfile(){const value=document.getElementById('nameInput').value.trim();if(!value){alert('Enter a nickname first.');return;}localStorage.setItem('fitbot-nickname',value);document.getElementById('profileName').textContent=value;}
+const nickname=localStorage.getItem('fitbot-nickname');if(nickname){document.getElementById('profileName').textContent=nickname;document.getElementById('nameInput').value=nickname;}
+</script>
+</body>
+</html>
